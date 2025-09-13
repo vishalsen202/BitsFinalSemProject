@@ -1,0 +1,104 @@
+<div class="container dashboard mt-4" style="max-width: 1000px;">
+  <h3 class="mb-3">Add Automatic Expense</h3>
+  <form [formGroup]="autoExpenseForm" (ngSubmit)="submitAutomaticExpense()" novalidate>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label>Title</label>
+          <input type="text" class="form-control" formControlName="title" />
+          <small class="text-danger" *ngIf="submitted && form['title'].errors?.['required']">Title is required</small>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label>Category</label>
+          <select class="form-control" formControlName="category" (change)="onCategoryChange()">
+            <option value="">--Select Category--</option>
+            <option *ngFor="let cat of allCategories" [value]="cat.name">{{ cat.name }}</option>
+            <option value="Other">Other</option>
+          </select>
+          <small class="text-danger" *ngIf="submitted && form['category'].errors?.['required']">Category is required</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="mb-3" *ngIf="showOtherCategory">
+          <label>Others (mention)</label>
+          <input type="text" class="form-control" formControlName="otherCategory" />
+          <small class="text-danger" *ngIf="submitted && form['otherCategory'].errors?.['required']">This field is required</small>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label>Amount</label>
+          <input type="number" class="form-control" formControlName="amount" />
+          <small class="text-danger" *ngIf="submitted && form['amount'].errors?.['required']">Amount is required</small>
+          <small class="text-danger" *ngIf="submitted && form['amount'].errors?.['min']">Amount must be positive</small>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label>Frequency</label>
+          <select class="form-control" formControlName="frequency">
+            <option value="daily">Daily</option>
+            <option value="monthly">Monthly</option>
+            <option value="quarterly">Quarterly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label>Start Date</label>
+          <input type="date" class="form-control" formControlName="startDate" [max]="today" />
+          <small class="text-danger" *ngIf="submitted && form['startDate'].errors?.['required']">Date is required</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="submit" class="btn btn-success">Save Automatic Expense</button>
+      <button type="button" class="btn btn-link text-decoration-none" (click)="resetForm()">Clear</button>
+    </div>
+  </form>
+
+  <hr class="my-4" />
+
+  <h4>Automatic Expense List</h4>
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Frequency</th>
+        <th>Start Date</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let expense of autoExpenses">
+        <td>{{ expense.title }}</td>
+        <td>{{ expense.category }}</td>
+        <td>₹{{ expense.amount }}</td>
+        <td>{{ expense.frequency }}</td>
+        <td>{{ expense.startDate | date }}</td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-danger" (click)="deleteRow(expense._id)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="autoExpenses.length === 0">
+        <td colspan="6" class="text-center">No automatic expenses found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mt-3 text-center">
+    <button class="btn btn-primary" (click)="exportAllToExpenses()">Update My Expenses</button>
+  </div>
+</div>

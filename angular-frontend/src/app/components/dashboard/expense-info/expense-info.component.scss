@@ -1,0 +1,32 @@
+.dashboard {
+  margin: auto;
+
+  .form-control,
+  .form-select {
+    border-radius: 0.25rem;
+  }
+
+  .btn-group{
+    margin-left: 10px;
+
+    .dropdown-item{
+      cursor: pointer;
+
+      &:hover{
+        color: rgb(90, 86, 86);
+      }
+    }
+  }
+
+  table {
+    th,
+    td {
+      vertical-align: middle;
+    }
+  }
+
+  .table td.text-end {
+    font-weight: 500;
+    color: #007bff;
+  }
+}

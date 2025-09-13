@@ -1,0 +1,103 @@
+<div class="container mt-4" style="max-width: 700px;">
+  <h3 class="mb-4">My Settings</h3>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Change Password</h5>
+      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+        <div class="mb-3">
+          <label>Current Password</label>
+          <input type="password" formControlName="currentPassword" class="form-control" />
+          <small class="text-danger"
+            *ngIf="passwordForm.controls['currentPassword'].invalid && passwordForm.controls['currentPassword'].touched">Current
+            password is required.</small>
+        </div>
+        <div class="mb-3">
+          <label>New Password</label>
+          <input type="password" formControlName="newPassword" class="form-control" />
+          <small class="text-danger"
+            *ngIf="passwordForm.controls['newPassword'].invalid && passwordForm.controls['newPassword'].touched">
+            <span *ngIf="passwordForm.controls['newPassword'].errors?.['required']">New password is
+              required.</span>
+            <span *ngIf="passwordForm.controls['newPassword'].errors?.['minlength']">New password must be at least 6
+              characters.</span>
+          </small>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Manage Categories</h5>
+
+      <h6 class="mb-2">Standard Categories (Cannot be removed)</h6>
+      <ul class="list-group mb-4">
+        <li class="list-group-item" *ngFor="let cat of standardCategories">
+          {{ cat.name }}
+        </li>
+      </ul>
+
+      <h6 class="mb-2">Your Custom Categories</h6>
+      <ul class="list-group mb-4" *ngIf="customCategories.length > 0; else noCustomCategories">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let cat of customCategories">
+          {{ cat.name }}
+          <button type="button" class="btn btn-danger btn-sm" (click)="deleteCategory(cat.name)">Delete</button>
+        </li>
+      </ul>
+      <ng-template #noCustomCategories>
+        <div class="alert alert-info small">No custom categories added yet.</div>
+      </ng-template>
+
+      <hr class="my-3">
+
+      <h6 class="mb-2">Add New Custom Category</h6>
+      <form [formGroup]="addCategoryForm" (ngSubmit)="addCategory()">
+        <div class="mb-3">
+          <label for="newCategoryName" class="form-label">Category Name</label>
+          <input type="text" id="newCategoryName" formControlName="newCategoryName" class="form-control"
+            placeholder="e.g., Groceries, Rent, Salary"
+            [class.is-invalid]="addCatForm['newCategoryName'].invalid && submittedAddCategory">
+          <div *ngIf="addCatForm['newCategoryName'].invalid && submittedAddCategory"
+            class="invalid-feedback d-block">
+            <div *ngIf="addCatForm['newCategoryName'].errors?.['required']">Category name is required.</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">Add Category</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title text-danger">Delete Account</h5>
+      <p class="card-text">This action is permanent and cannot be undone.</p>
+      <button class="btn btn-outline-danger" (click)="openDeleteModal()">Delete My Account</button>
+    </div>
+  </div>
+
+  <button class="btn btn-secondary" (click)="goBack()">Back to Dashboard</button>
+</div>
+
+<div class="modal-backdrop" *ngIf="showDeleteModal">
+  <div class="modal d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Account Deletion</h5>
+          <button type="button" class="btn-close" (click)="cancelDelete()"></button>
+        </div>
+        <div class="modal-body">
+          <p>This action cannot be undone. Please enter your email ({{ userEmail }}) to confirm:</p>
+          <input type="email" class="form-control" [(ngModel)]="emailForDeletion" placeholder="Enter your email" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+          <button class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+mongo-data/
+npm-debug.log*
+
+# Angular
+dist/
+.angular/
+.browserslistrc
+.editorconfig
+.vscode/
+
+# Environment variables
+.env
+.env.local
+
+# Operating System Files
+.DS_Store
+Thumbs.db

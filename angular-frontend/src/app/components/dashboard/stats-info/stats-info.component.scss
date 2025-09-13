@@ -1,0 +1,22 @@
+.summary-wrapper {
+  max-width: 900px;
+  margin: auto;
+
+  h4 {
+    text-align: center;
+    font-weight: 600;
+  }
+
+  canvas {
+    max-height: 350px;
+  }
+
+  .list-group-item {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .badge {
+    font-size: 0.9rem;
+  }
+}

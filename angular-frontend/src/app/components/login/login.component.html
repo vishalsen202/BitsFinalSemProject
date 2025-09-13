@@ -1,0 +1,84 @@
+<div class="login-container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+
+    <h3 class="text-center mb-4 text-primary">
+      {{ showForgotPassword ? 'Reset Password' : 'Expense Tracker Login' }}
+    </h3>
+
+    <!-- ================= LOGIN FORM ================= -->
+    <ng-container *ngIf="!showForgotPassword; else forgotPasswordTemplate">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter your email"
+            [class.is-invalid]="formControls['email'].invalid && formControls['email'].touched" />
+          <div *ngIf="formControls['email'].invalid && formControls['email'].touched" class="invalid-feedback d-block">
+            <div *ngIf="formControls['email'].errors?.['required']">Email is required.</div>
+            <div *ngIf="formControls['email'].errors?.['email']">Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" formControlName="password" class="form-control"
+            placeholder="Enter your password"
+            [class.is-invalid]="formControls['password'].invalid && formControls['password'].touched" />
+          <div *ngIf="formControls['password'].invalid && formControls['password'].touched"
+            class="invalid-feedback d-block">
+            <div *ngIf="formControls['password'].errors?.['required']">Password is required.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <div class="mt-2 text-center">
+        <a (click)="toggleForgotPassword()" class="text-decoration-none" style="cursor:pointer;">
+          Forgot Password?
+        </a>
+      </div>
+      <div class="mt-3 text-center">
+        <span>Don't have an account? </span>
+        <a routerLink="/register">Register here</a>
+      </div>
+    </ng-container>
+
+    <!-- ================= FORGOT PASSWORD FORM ================= -->
+    <ng-template #forgotPasswordTemplate>
+
+      <!-- Enter Email -->
+      <form *ngIf="!showOtpForm" [formGroup]="forgotPasswordForm" (ngSubmit)="onForgotPasswordSubmit()">
+        <div class="mb-3">
+          <label for="forgotEmail" class="form-label">Enter your email</label>
+          <input type="email" id="forgotEmail" formControlName="email" class="form-control"
+            placeholder="Enter your registered email"
+            [class.is-invalid]="forgotFormControls['email'].invalid && forgotFormControls['email'].touched" />
+          <div *ngIf="forgotFormControls['email'].invalid && forgotFormControls['email'].touched"
+            class="invalid-feedback d-block">
+            <div *ngIf="forgotFormControls['email'].errors?.['required']">Email is required.</div>
+            <div *ngIf="forgotFormControls['email'].errors?.['email']">Please enter a valid email address.</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Send OTP</button>
+      </form>
+
+      <!-- Enter OTP -->
+      <form *ngIf="showOtpForm" [formGroup]="otpForm" (ngSubmit)="onOtpSubmit()">
+        <div class="mb-3">
+          <label for="otp" class="form-label">Enter OTP</label>
+          <input type="text" id="otp" formControlName="otp" class="form-control" placeholder="Enter OTP"
+            [class.is-invalid]="otpFormControls['otp'].invalid && otpFormControls['otp'].touched" />
+          <div *ngIf="otpFormControls['otp'].invalid && otpFormControls['otp'].touched"
+            class="invalid-feedback d-block">
+            <div *ngIf="otpFormControls['otp'].errors?.['required']">OTP is required.</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Verify OTP</button>
+      </form>
+
+      <div class="mt-3 text-center">
+        <a (click)="toggleForgotPassword()" style="cursor:pointer;">Back to Login</a>
+      </div>
+    </ng-template>
+  </div>
+</div>

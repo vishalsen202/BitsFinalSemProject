@@ -1,0 +1,25 @@
+<div class="container mt-4" style="max-width: 1200px;">
+    <div class="d-flex justify-content-end mb-2">
+        <span class="text-secondary fw-semibold fs-5">Welcome, <span class="text-primary">{{userName}}</span></span>
+    </div>
+    <ul class="nav nav-tabs custom-tabs">
+        <li class="nav-item">
+            <a class="nav-link" [ngClass]="{ active: activeTab === 'expenses' }" (click)="onTabChange('expenses')"
+                href="javascript:void(0);">Expenses</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" [ngClass]="{ active: activeTab === 'summary' }" (click)="onTabChange('summary')"
+                href="javascript:void(0);">Summary</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" [ngClass]="{ active: activeTab === 'auto-expenses' }" (click)="onTabChange('auto-expenses')"
+                href="javascript:void(0);">Automatic Expenses</a>
+        </li>
+    </ul>
+
+    <div class="tab-content border rounded shadow-sm p-3 bg-white">
+        <app-expense-info *ngIf="activeTab === 'expenses'"></app-expense-info>
+        <app-stats-info *ngIf="activeTab === 'summary'"></app-stats-info>
+        <app-auto-expense *ngIf="activeTab === 'auto-expenses'"></app-auto-expense>
+    </div>
+</div>
